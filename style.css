@@ -9,8 +9,13 @@ img{display:block;max-width:100%;height:auto}a{color:inherit}ul{margin:0;padding
 .noscroll{overflow:hidden}
 
 /* preloader, progress, cursor */
-.pre{position:fixed;inset:0;z-index:999;background:var(--ink);color:#fff;display:grid;place-items:center;font:700 clamp(64px,14vw,160px)/1 var(--d);transition:transform .9s var(--ez) .2s}
-.pre::after{content:"%";color:var(--o)}
+.pre{position:fixed;inset:0;z-index:999;background:var(--ink);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;transition:transform .9s var(--ez) .2s}
+.pre-sn{width:min(46vw,240px);height:auto;overflow:visible}
+.pre-sn text{font:800 110px/1 "NameOutline",var(--d);letter-spacing:-.02em;fill:var(--o);fill-opacity:0;stroke:var(--o);stroke-width:2.5;stroke-linejoin:round;stroke-dasharray:1000;stroke-dashoffset:1000;animation:pre-draw 1s var(--ez) .1s forwards,pre-fill .5s ease .85s forwards}
+.pre-role{margin:0;font:600 clamp(12px,2.6vw,16px) var(--b);letter-spacing:.18em;text-transform:uppercase;text-align:center;color:#bdbdbd;opacity:0;translate:0 10px;animation:pre-up .6s var(--ez) .7s forwards}
+@keyframes pre-draw{to{stroke-dashoffset:0}}
+@keyframes pre-fill{to{fill-opacity:1}}
+@keyframes pre-up{to{opacity:1;translate:none}}
 .ready .pre{transform:translateY(-100%)}
 .bar{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--o);transform-origin:left;transform:scaleX(0);z-index:900}
 .cur{position:fixed;top:0;left:0;z-index:950;pointer-events:none;display:none}

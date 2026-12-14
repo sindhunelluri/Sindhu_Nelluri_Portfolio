@@ -56,10 +56,12 @@ const big=$("#big");big.innerHTML=big.textContent.trim().split(/\n\s*\n/).map(p=
 const wds=$$(".wd");
 
 /* ---------- preloader ---------- */
-const cnt=$("#cnt");let c=0;
-const go=()=>{document.body.classList.add("ready");$$(".hero [data-r]").forEach(e=>e.classList.add("in"))};
-if(calm){document.body.classList.add("ready");$$("[data-r],.split").forEach(e=>e.classList.add("in"));cnt.textContent="100"}
-else{const t=setInterval(()=>{c+=Math.ceil(Math.random()*9);if(c>=100){c=100;clearInterval(t);setTimeout(go,250)}cnt.textContent=c},45)}
+const pre=$("#pre");let preDone=false,seen=false;
+try{seen=sessionStorage.getItem("pre")==="1"}catch{}
+const go=()=>{if(preDone)return;preDone=true;try{sessionStorage.setItem("pre","1")}catch{}document.body.classList.add("ready");$$(".hero [data-r]").forEach(e=>e.classList.add("in"))};
+if(calm){document.body.classList.add("ready");$$("[data-r],.split").forEach(e=>e.classList.add("in"))}
+else if(seen){pre.style.display="none";go()} /* already seen this visit: straight to the page */
+else{setTimeout(go,1700);pre.addEventListener("click",go)} /* name reveal, click to skip */
 
 /* ---------- reveal on scroll ---------- */
 /* effects replay every time a section comes into view, scrolling down or up */
